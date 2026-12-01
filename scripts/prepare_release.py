@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test, version, tag, and push a SungMobile production release.
+"""Test, version, tag, and push a Hibikio production release.
 
 Run from a clean main checkout, for example:
     python3 scripts/prepare_release.py 0.16.1
@@ -107,8 +107,8 @@ def main() -> None:
 
     update_version(source, new_code, args.version_name)
     run("git", "add", "app/build.gradle.kts")
-    run("git", "commit", "-m", f"release: prepare SungMobile {args.version_name}")
-    run("git", "tag", "-a", tag, "-m", f"SungMobile {tag}")
+    run("git", "commit", "-m", f"release: prepare Hibikio {args.version_name}")
+    run("git", "tag", "-a", tag, "-m", f"Hibikio {tag}")
     run("git", "push", "origin", "HEAD")
     run("git", "push", "origin", tag)
     print(f"Pushed {tag}. GitHub Actions will build, sign, and publish the release.")

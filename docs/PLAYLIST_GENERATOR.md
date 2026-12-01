@@ -1,6 +1,6 @@
 # Playlist Generator
 
-The Playlist Generator creates a previewable, editable local playlist from selected song seeds or the listener's existing SungMobile taste signals. It is available from the Playlists section and saves through the existing library repository.
+The Playlist Generator creates a previewable, editable local playlist from selected song seeds or the listener's existing Hibikio taste signals. It is available from the Playlists section and saves through the existing library repository.
 
 ## Candidate generation
 
@@ -18,6 +18,6 @@ The user can preview and play the generated mix, remove individual songs, genera
 
 ## Privacy and scope
 
-The feature uses SungMobile's local recommendation profile and existing YouTube Music catalog sources. Private mode supplies no listening-history seeds; manually selected songs remain usable. Last.fm and external API credentials are not required.
+The feature uses Hibikio's local recommendation profile and existing YouTube Music catalog sources. Private mode supplies no listening-history seeds; manually selected songs remain usable. Last.fm and external API credentials are not required.
 
 This is a bounded heuristic recommender, not a trained model. Candidate quality depends on the provider's related-song and Home results. The provider currently returns at most five related songs per seed, so the generator supplements those results with local profile songs and cached Home recommendations.

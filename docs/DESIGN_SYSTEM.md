@@ -1,25 +1,25 @@
 # Design system
 
-`core:designsystem` owns shared visual foundations and controls. Feature-specific screens stay in `app/src/main/java/com/karthi/sungmobile/feature/`; keep navigation, catalog behavior, persistence, and playback out of this module.
+`core:designsystem` owns shared visual foundations and controls. Feature-specific screens stay in `app/src/main/java/com/haimiyakurotsuki/hibikio/feature/`; keep navigation, catalog behavior, persistence, and playback out of this module.
 
 ## Where to work
 
 | Location | Responsibility |
 | --- | --- |
 | `core/designsystem/.../theme` | Color schemes, typography, spacing, shapes, and motion settings. |
-| `core/designsystem/.../icon` | Typed `SungSymbol` icons and the `SungIcon` composable. |
+| `core/designsystem/.../icon` | Typed `HibikioSymbol` icons and the `HibikioIcon` composable. |
 | `core/designsystem/.../artwork` | Artwork loading, reusable masks, and layered artwork effects. |
 | `core/designsystem/.../component` | Shared Compose controls and settings components. |
 | `app/.../feature/<feature>` | Feature screens, controls, and presentation state. |
 
 ## Theme and motion
 
-Wrap the app in `SungTheme`. Use `MaterialTheme.colorScheme`, `typography`, `shapes`, and `motionScheme`, together with `SungSpacing`; avoid screen-specific copies of shared colors, type, or animation values. The theme supports light and dark modes, wallpaper-derived palettes, and reduced motion. Keep controls usable with Android's system animation scale and larger font sizes.
+Wrap the app in `HibikioTheme`. Use `MaterialTheme.colorScheme`, `typography`, `shapes`, and `motionScheme`, together with `HibikioSpacing`; avoid screen-specific copies of shared colors, type, or animation values. The theme supports light and dark modes, wallpaper-derived palettes, and reduced motion. Keep controls usable with Android's system animation scale and larger font sizes.
 
 ```kotlin
-SungTheme {
-    SungButton(onClick = onPlay) {
-        SungIcon(SungSymbol.Play)
+HibikioTheme {
+    HibikioButton(onClick = onPlay) {
+        HibikioIcon(HibikioSymbol.Play)
         Text(stringResource(R.string.play))
     }
 }
@@ -27,9 +27,9 @@ SungTheme {
 
 ## Icons and artwork
 
-Use `SungSymbol` for shared vector icons. Add or change an icon in the design-system module so feature screens keep a consistent icon API.
+Use `HibikioSymbol` for shared vector icons. Add or change an icon in the design-system module so feature screens keep a consistent icon API.
 
-Use `SungArtwork` for catalog artwork. It uses the shared Coil loader and supports reusable masks; missing, loading, and failed images should retain a stable placeholder. Treat artwork as decorative when adjacent text already identifies the item. Provide a content description when an image communicates information unavailable elsewhere.
+Use `HibikioArtwork` for catalog artwork. It uses the shared Coil loader and supports reusable masks; missing, loading, and failed images should retain a stable placeholder. Treat artwork as decorative when adjacent text already identifies the item. Provide a content description when an image communicates information unavailable elsewhere.
 
 ## Components and accessibility
 

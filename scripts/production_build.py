@@ -20,7 +20,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = "com.karthi.sungmobile"
+PACKAGE = "com.haimiyakurotsuki.hibikio"
 SIGNER_SHA256 = "409eb23744908d19dd8724e6365d374e73feeaaf059a91ec02d0027f060049dd"
 APK_LIMIT = 150 * 1024 * 1024
 BADGING = re.compile(r"package: name='([^']+)' versionCode='(\d+)' versionName='([^']+)'")
@@ -214,7 +214,7 @@ def main() -> None:
         raise ReleaseError(f"Release tag {tag} must match the APK version v{version_name}")
     directory = (args.output_dir.expanduser().resolve() if args.output_dir
         else ROOT / "release-assets" / tag)
-    destination = directory / f"SungMobile-{version_name}-code{version_code}-release.apk"
+    destination = directory / f"Hibikio-{version_name}-code{version_code}-release.apk"
     prepare_assets(source, destination, tag, aapt, apksigner, zipalign,
         environment, args.replace, version_code, version_name)
 

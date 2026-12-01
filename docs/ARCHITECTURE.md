@@ -1,4 +1,4 @@
-# SungMobile architecture
+# Hibikio architecture
 
 This guide describes the current Android source layout and the direction dependencies should take. Keep changes small and preserve existing persistence, playback, and UI behavior when moving code.
 
@@ -34,18 +34,18 @@ The arrows mean “depends on.” Keep dependencies pointed toward the small, re
 | `core:designsystem` | Theme, icons, artwork and reusable Compose controls. | Feature state, repositories, app-specific navigation. |
 | `app` | Android entry points, dependency assembly, feature screens/ViewModels, navigation and platform permissions. | Duplicated storage/provider rules that belong in a core module. |
 
-Spotify library import follows the same boundary: the account session store, validation, web requests and response parsing live in `core:data`; provider-neutral playlist and track models live in `core:model`; the import preview and matching UI live in `app/src/main/java/com/karthi/sungmobile/feature/spotify/`. The importer resolves Spotify track metadata against the YouTube Music catalog, then writes matched songs through `LibraryRepository`. It does not download Spotify audio or retain unmatched Spotify-only tracks in the local library.
+Spotify library import follows the same boundary: the account session store, validation, web requests and response parsing live in `core:data`; provider-neutral playlist and track models live in `core:model`; the import preview and matching UI live in `app/src/main/java/com/haimiyakurotsuki/hibikio/feature/spotify/`. The importer resolves Spotify track metadata against the YouTube Music catalog, then writes matched songs through `LibraryRepository`. It does not download Spotify audio or retain unmatched Spotify-only tracks in the local library.
 
 Do not add a module just to shorten a file. Add one when it creates a real ownership boundary or allows an independently reusable/testable component.
 
 ## Runtime ownership
 
-- `SungApplication` initializes application-wide services and recovery tasks.
+- `HibikioApplication` initializes application-wide services and recovery tasks.
 - `AppContainer` lazily constructs app-scoped repositories and provider adapters. It is the composition root, not a place for feature behavior.
 - `MainActivity` creates screen ViewModels and connects them to the app container.
-- `SungRoot` collects feature state and wires dependencies into the UI. Keep it focused on state collection and composition.
-- `SungApp` owns top-level destinations, overlays, and UI back behavior. Screens own their local presentation; ViewModels own feature actions/state.
-- `SungPlaybackService` owns the active Media3 player and session. `PlaybackConnection` is the UI's remote control. Closing the UI controller must not release service-owned playback.
+- `HibikioRoot` collects feature state and wires dependencies into the UI. Keep it focused on state collection and composition.
+- `HibikioApp` owns top-level destinations, overlays, and UI back behavior. Screens own their local presentation; ViewModels own feature actions/state.
+- `HibikioPlaybackService` owns the active Media3 player and session. `PlaybackConnection` is the UI's remote control. Closing the UI controller must not release service-owned playback.
 
 A feature should call a narrow repository or playback contract. It should not instantiate a second player, access another feature's ViewModel, or reach directly into another screen's state.
 
@@ -61,7 +61,7 @@ A feature should call a narrow repository or playback contract. It should not in
 
 ## Feature organization
 
-Place Android UI and feature controls in `app/src/main/java/com/karthi/sungmobile/feature/<feature>/`. Keep related screen, state, and ViewModel code close to that feature, but split files when responsibilities differ. Put reusable models, validation, repositories, and database logic in descriptive files under `core/data` or `core/model`.
+Place Android UI and feature controls in `app/src/main/java/com/haimiyakurotsuki/hibikio/feature/<feature>/`. Keep related screen, state, and ViewModel code close to that feature, but split files when responsibilities differ. Put reusable models, validation, repositories, and database logic in descriptive files under `core/data` or `core/model`.
 
 Prefer explicit state and action types over long sets of unrelated Boolean flags or callback lists. Extract a route/host when it gives a feature a clear boundary; avoid broad navigation rewrites that risk saved-state and back behavior.
 

@@ -1,4 +1,4 @@
-# SungMobile project board
+# Hibikio project board
 
 This is the active project board for implementation follow-ups and verification. Items below are based on the current source and the evidence in the [production readiness review](PRODUCTION_READINESS_REVIEW.md), not a promise that every listed feature has been tested on a device.
 

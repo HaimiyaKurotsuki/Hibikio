@@ -7,7 +7,7 @@ plugins {
 }
 
 val productionSigning = Properties().apply {
-    val settings = File(System.getProperty("user.home"), ".android/sungmobile-release/signing.properties")
+    val settings = File(System.getProperty("user.home"), ".android/hibikio-release/signing.properties")
     if (settings.isFile) settings.inputStream().use(::load)
 }
 val productionStoreFile = System.getenv("KEYSTORE_FILE")?.takeIf { it.isNotBlank() }
@@ -19,13 +19,13 @@ val productionKeyAlias = System.getenv("KEY_ALIAS")?.takeIf { it.isNotBlank() }
 val productionKeyPassword = System.getenv("KEY_PASSWORD")?.takeIf { it.isNotBlank() }
     ?: productionSigning.getProperty("keyPassword")
 android {
-    namespace = "com.karthi.sungmobile"
+    namespace = "com.haimiyakurotsuki.hibikio"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.karthi.sungmobile"
+        applicationId = "com.haimiyakurotsuki.hibikio"
         minSdk = 26
         targetSdk = 37
         versionCode = 52
@@ -55,7 +55,7 @@ android {
             signingConfig = signingConfigs.getByName("production")
             optimization {
                 enable = true
-                packageScope = setOf("com.karthi.sungmobile.**", "androidx.**", "kotlin.**", "kotlinx.**")
+                packageScope = setOf("com.haimiyakurotsuki.hibikio.**", "androidx.**", "kotlin.**", "kotlinx.**")
             }
         }
     }

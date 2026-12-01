@@ -1,0 +1,59 @@
+package com.haimiyakurotsuki.hibikio.feature.library
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.haimiyakurotsuki.hibikio.core.designsystem.component.HibikioLoading
+import com.haimiyakurotsuki.hibikio.core.designsystem.icon.*
+import com.haimiyakurotsuki.hibikio.feature.home.HomeState
+
+/** The Mixes destination contains real local mixes and saved smart lists only. */
+@Composable
+internal fun LibraryMixesContent(home: HomeState, smart: SmartOverview, connected: Boolean,
+    actions: LibraryActionsViewModel, refreshMixes: () -> Unit, openSmart: (String) -> Unit, openSmartList: () -> Unit) {
+    val save = LocalLibraryUi.current.add
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text("Your mixes", Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall)
+            IconButton(refreshMixes, enabled = !home.loading) {
+                HibikioIcon(HibikioSymbol.Refresh, "Refresh mixes")
+            }
+        }
+        val liked = home.likedMix.takeIf { it.size >= 2 }
+        val recent = home.recentMix.takeIf { !home.data.privateMode && it.size >= 2 }
+        if (liked != null || recent != null) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                liked?.let { LibraryMixRow("Liked shuffle", it, connected, actions::playTracks, save) }
+                recent?.let { LibraryMixRow("Recently played", it, connected, actions::playTracks, save) }
+            }
+        } else if (home.loading) {
+            HibikioLoading(label = "Loading mixes…")
+        } else Text("Like or listen to more songs to fill your mixes.",
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
+
+        HorizontalDivider()
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text("Smart playlists", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+            TextButton(openSmartList) { Text("Manage") }
+        }
+        if (smart.loading) HibikioLoading(label = "Loading smart playlists…")
+        if (smart.error) Text("Could not load smart playlists. Open Manage to retry.",
+            color = MaterialTheme.colorScheme.error)
+        if (!smart.loading && !smart.error && smart.playlists.isEmpty()) Text("No smart playlists yet.",
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        smart.playlists.take(6).forEach { playlist ->
+            Surface(onClick = { openSmart(playlist.id) }, shape = MaterialTheme.shapes.large,
+                color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    HibikioIcon(HibikioSymbol.Shuffle, modifier = Modifier.size(24.dp))
+                    Text(playlist.name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                    HibikioIcon(HibikioSymbol.Chevron)
+                }
+            }
+        }
+    }
+}

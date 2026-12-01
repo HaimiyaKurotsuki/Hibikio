@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.karthi.sungmobile.core.designsystem"
+    namespace = "com.haimiyakurotsuki.hibikio.core.designsystem"
     compileSdk { version = release(37) }
     defaultConfig { minSdk = 26 }
     compileOptions {

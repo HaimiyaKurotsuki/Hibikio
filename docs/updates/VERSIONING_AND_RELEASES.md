@@ -1,4 +1,4 @@
-# Sung updates: version numbers and publishing
+# Hibikio updates: version numbers and publishing
 
 ## Two different version numbers
 
@@ -13,7 +13,7 @@ versionName = "1.2.3"
 - **versionName** is the readable label. For example, a small fix can change `1.2.3` to `1.2.4`, while a feature release can use `1.3.0`. This string and the GitHub tag do not decide whether an update is newer.
 - To undo a bad release, restore the desired source changes but build with a NEW, higher versionCode. Do not distribute an older-code APK as the fix.
 
-Sung's updater rejects equal or lower codes. Android also protects against normal downgrade installations. The production application ID is **`com.karthi.sungmobile`**. Keep that ID and the dedicated production signing key for every future production APK; changing either breaks in-place updates. The earlier debug application ID, `com.karthi.sungmobile.stage0`, is a separate Android app with separate data. Installing production does not transfer Likes, playlists, history, or settings from debug. Do not uninstall the debug app until you have finished anything you need there.
+Hibikio's updater rejects equal or lower codes. Android also protects against normal downgrade installations. The production application ID is **`com.haimiyakurotsuki.hibikio`**. Keep that ID and the dedicated production signing key for every future Hibikio APK; changing either breaks in-place updates. This identity change also means Hibikio installs as a separate app from the former SungMobile package. Android will not update the old app in place or transfer its private library and settings. Users can export a JSON backup from the old app and import it into Hibikio; downloaded audio files remain separate. The debug application ID, `com.haimiyakurotsuki.hibikio.stage0`, is also separate and has its own data.
 
 ## Publish a future update
 
@@ -29,24 +29,24 @@ The lower-level metadata generator is available if manual packaging is needed. R
 
 ```bash
 python3 scripts/make_update_manifest.py \
-  --apk /absolute/path/SungMobile-0.14.2-code36-release.apk \
+  --apk /absolute/path/Hibikio-0.14.2-code36-release.apk \
   --tag v0.14.2 \
-  --package-name com.karthi.sungmobile \
-  --aapt /home/karthi/Android/Sdk/build-tools/36.0.0/aapt \
+  --package-name com.haimiyakurotsuki.hibikio \
+  --aapt $ANDROID_HOME/build-tools/36.0.0/aapt \
   --output /absolute/path/update.json
 ```
 
 4. GitHub Actions creates the matching release with generated notes and uploads the exact APK, `update.json`, and `build.json` as release assets. It is published as a normal stable release, not a draft or prerelease.
 5. Do not rename/rebuild/replace the APK after generating the JSON. If you change it, regenerate the JSON. The SHA-256 must match the uploaded bytes.
-6. Test from the previous installed code: check/download, allow installation from Sung if Android asks, then confirm the update. Verify library data remains.
+6. For future Hibikio releases, test an update from the previous Hibikio code: check/download, allow installation from Hibikio if Android asks, then confirm the update. Verify library data remains.
 
-The low-level manifest generator reads package ID/versionCode/versionName from the APK and hashes that same file. Unlike `production_build.py`, it does not verify the signing key; verify with SDK apksigner before publishing if you use it directly. GitHub releases should contain one matching universal APK referenced by update.json. The generator defaults to the production package; use `--package-name com.karthi.sungmobile.stage0` only when deliberately packaging an old debug build.
+The low-level manifest generator reads package ID/versionCode/versionName from the APK and hashes that same file. Unlike `production_build.py`, it does not verify the signing key; verify with SDK apksigner before publishing if you use it directly. GitHub releases should contain one matching universal APK referenced by update.json. The generator defaults to the production package; use `--package-name com.haimiyakurotsuki.hibikio.stage0` only when deliberately packaging an old debug build.
 
 ## How the feature behaves
 
 - Enabled by default. Settings → App updates → Automatic updates turns scheduled work on/off.
 - Android JobScheduler checks roughly every 12 hours on an unmetered network with battery not low. Reboot persistence is enabled. Android/POCO battery restrictions, force-stop, network availability and job quotas can delay checks; this is not an exact timer.
-- Background checks download a newer stable release into app-private update storage. This is separate from user-started music downloads into `Music/SungMobile/`.
+- Background checks download a newer stable release into app-private update storage. This is separate from user-started music downloads into `Music/Hibikio/`.
 - Manual “Check and download now” works even when automatic updates are off and may use mobile data. Leaving Settings cancels that manual task; retry later if needed.
 - An optional notification and an in-app banner announce a prepared update. Android 13+ notification permission is requested only when you tap “Enable update notifications”; denied notifications do not prevent the in-app banner.
 - Tap Install update. Android may first require “Allow from this source”; return and tap Install again. Android shows the installer confirmation. This feature does **not** promise silent installation or interrupt playback with an installer from the background. Installing/restarting the app may interrupt playback.

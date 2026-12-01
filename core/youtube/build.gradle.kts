@@ -18,6 +18,6 @@ dependencies {
 }
 
 tasks.withType<Test>().configureEach {
-    systemProperty("sung.live", providers.gradleProperty("live").getOrElse("false"))
+    systemProperty("hibikio.live", providers.gradleProperty("live").getOrElse("false"))
     testLogging { events("passed", "skipped", "failed") }
 }

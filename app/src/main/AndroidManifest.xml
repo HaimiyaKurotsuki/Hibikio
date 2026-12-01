@@ -19,7 +19,7 @@
 
     <!-- Backups are opt-in through the app's validated JSON export/restore flow. -->
     <application
-        android:name=".SungApplication"
+        android:name=".HibikioApplication"
         android:allowBackup="false"
         android:usesCleartextTraffic="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -28,7 +28,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.SungMobile">
+        android:theme="@style/Theme.Hibikio">
         <service android:name=".updates.UpdateJobService" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true" />
         <service android:name=".feature.download.AudioDownloadJob" android:permission="android.permission.BIND_JOB_SERVICE"
             android:exported="false" tools:targetApi="34" />
@@ -45,7 +45,7 @@
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/artwork_paths" />
         </provider>
         <!-- Media3 system controllers connect here. PlaybackSessionCallback rejects untrusted UIDs. -->
-        <service android:name=".playback.SungPlaybackService" tools:ignore="ExportedService"
+        <service android:name=".playback.HibikioPlaybackService" tools:ignore="ExportedService"
             android:foregroundServiceType="mediaPlayback" android:exported="true">
             <intent-filter><action android:name="androidx.media3.session.MediaSessionService" /></intent-filter>
         </service>
@@ -53,7 +53,7 @@
             android:name=".MainActivity"
             android:launchMode="singleTop"
             android:exported="true"
-            android:theme="@style/Theme.SungMobile"
+            android:theme="@style/Theme.Hibikio"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />

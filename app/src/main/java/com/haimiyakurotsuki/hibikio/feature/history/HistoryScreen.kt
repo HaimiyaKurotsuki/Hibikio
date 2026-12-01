@@ -1,0 +1,52 @@
+package com.haimiyakurotsuki.hibikio.feature.history
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.haimiyakurotsuki.hibikio.core.designsystem.component.HibikioSettingsGroup
+import com.haimiyakurotsuki.hibikio.core.designsystem.component.HibikioSettingsToggle
+import com.haimiyakurotsuki.hibikio.core.designsystem.icon.HibikioIcon
+import com.haimiyakurotsuki.hibikio.core.designsystem.icon.HibikioSymbol
+import com.haimiyakurotsuki.hibikio.core.model.library.*
+import com.haimiyakurotsuki.hibikio.core.designsystem.component.HibikioLoading
+import com.haimiyakurotsuki.hibikio.feature.library.ConfirmLibraryChange
+
+@Composable
+fun HistoryScreen(policy: HistoryPolicy?, model: HistoryViewModel, back: () -> Unit, modifier: Modifier = Modifier) {
+    var clear by remember { mutableStateOf<String?>(null) }
+    clear?.let { kind -> ConfirmLibraryChange("Clear $kind history?", "This cannot be undone. Likes and playlists will remain.",
+        { clear = null }, { if (kind == "listening") model.clearListening() else model.clearSearches() }) }
+    Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            IconButton(back, Modifier.size(48.dp)) { HibikioIcon(HibikioSymbol.Back, "Back to settings") }
+            Text("History & privacy", style = MaterialTheme.typography.headlineSmall)
+        }
+        if (policy == null) HibikioLoading(label = "Loading history settings…")
+        else {
+            HibikioSettingsGroup("Privacy") {
+                HibikioSettingsToggle("Private mode", policy.privateMode,
+                    { model.setting(HistorySetting.PRIVATE_MODE, it) },
+                    "Pauses listening and search history")
+                HorizontalDivider()
+                HibikioSettingsToggle("Save listening history", policy.listening,
+                    { model.setting(HistorySetting.LISTENING, it) },
+                    "Played songs appear in Recents")
+                HorizontalDivider()
+                HibikioSettingsToggle("Save search history", policy.searches,
+                    { model.setting(HistorySetting.SEARCHES, it) })
+            }
+            HibikioSettingsGroup("Clear history") {
+                OutlinedButton({ clear = "listening" }, Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                    shape = MaterialTheme.shapes.large) { Text("Clear listening history") }
+                OutlinedButton({ clear = "search" }, Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                    shape = MaterialTheme.shapes.large) { Text("Clear search history") }
+            }
+        }
+    }
+}

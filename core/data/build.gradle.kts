@@ -1,6 +1,6 @@
 plugins { alias(libs.plugins.android.library) }
 android {
-    namespace = "com.karthi.sungmobile.core.data"
+    namespace = "com.haimiyakurotsuki.hibikio.core.data"
     compileSdk { version = release(37) }
     defaultConfig {
         minSdk = 26

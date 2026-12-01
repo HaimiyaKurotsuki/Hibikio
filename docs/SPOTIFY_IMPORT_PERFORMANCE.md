@@ -2,14 +2,14 @@
 
 ## Comparison
 
-The reference checkout is `/home/karthi/Projects/LastWave-Native`.
+The reference checkout is `<local LastWave-Native checkout>`.
 
-Both apps fetch Spotify Liked Songs from Pathfinder in pages of 50. SungMobile permits up to 100 pages while LastWave stops after 20, so Spotify retrieval can make more requests for libraries over 1,000 songs. For a 400-song library, both need about eight pages; the large difference is the follow-up YouTube Music match:
+Both apps fetch Spotify Liked Songs from Pathfinder in pages of 50. Hibikio permits up to 100 pages while LastWave stops after 20, so Spotify retrieval can make more requests for libraries over 1,000 songs. For a 400-song library, both need about eight pages; the large difference is the follow-up YouTube Music match:
 
 - LastWave's `SpotifyPlaylistImporter.fetchAndMatchLikedSongs()` calls `InnerTubeMusicApi.searchSongs()` with a four-request semaphore. That path posts directly to YouTube Music's search endpoint and parses song renderers.
-- SungMobile previously called `CatalogSource.search()` for each Spotify row. `YouTubeSource` routed those NewPipe searches through a two-thread `ExtractorExecution`; a single search can involve more extractor work than one direct search request.
+- Hibikio previously called `CatalogSource.search()` for each Spotify row. `YouTubeSource` routed those NewPipe searches through a two-thread `ExtractorExecution`; a single search can involve more extractor work than one direct search request.
 
-The reference implementation also searches once per row, so it does not support a claim that 400 YouTube matches complete in one second. The reported time may describe Spotify retrieval rather than the full match. SungMobile now logs Spotify fetch and match durations separately to make that distinction measurable.
+The reference implementation also searches once per row, so it does not support a claim that 400 YouTube matches complete in one second. The reported time may describe Spotify retrieval rather than the full match. Hibikio now logs Spotify fetch and match durations separately to make that distinction measurable.
 
 ## Implemented changes
 
@@ -19,7 +19,7 @@ The reference implementation also searches once per row, so it does not support 
 4. Increased the import match fan-out from three to four and grouped identical normalized title/artist queries so duplicate Spotify rows only need one YouTube search.
 5. Added count-and-duration log entries for Spotify retrieval and matching. These entries do not include track titles, artists, account data, or credentials.
 
-This is an adaptation of the direct-search approach, **not an exact port of LastWave's `InnerTubeMusicApi.searchSongs()`**. LastWave has additional search recovery paths, including an unfiltered retry, refreshed visitor data, standard YouTube search fallback, and a richer candidate parser. SungMobile currently uses its own bounded parser and falls back to NewPipe if direct search fails or returns no candidates. Therefore this change is an optimization attempt, not a confirmed fix.
+This is an adaptation of the direct-search approach, **not an exact port of LastWave's `InnerTubeMusicApi.searchSongs()`**. LastWave has additional search recovery paths, including an unfiltered retry, refreshed visitor data, standard YouTube search fallback, and a richer candidate parser. Hibikio currently uses its own bounded parser and falls back to NewPipe if direct search fails or returns no candidates. Therefore this change is an optimization attempt, not a confirmed fix.
 
 ## Recorded timing
 

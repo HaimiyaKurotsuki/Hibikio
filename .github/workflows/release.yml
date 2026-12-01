@@ -49,15 +49,15 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
           test -n "$KEYSTORE_BASE64"
-          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/sungmobile-release.jks"
-          test -s "$RUNNER_TEMP/sungmobile-release.jks"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/hibikio-release.jks"
+          test -s "$RUNNER_TEMP/hibikio-release.jks"
 
       - name: Run unit tests and release lint
         run: ./gradlew --no-daemon --stacktrace --console=plain test :app:lintRelease
 
       - name: Build signed release APK
         env:
-          KEYSTORE_FILE: ${{ runner.temp }}/sungmobile-release.jks
+          KEYSTORE_FILE: ${{ runner.temp }}/hibikio-release.jks
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
@@ -69,7 +69,7 @@ jobs:
 
       - name: Remove temporary signing key
         if: always()
-        run: rm -f "$RUNNER_TEMP/sungmobile-release.jks"
+        run: rm -f "$RUNNER_TEMP/hibikio-release.jks"
 
       - name: Generate release metadata
         env:

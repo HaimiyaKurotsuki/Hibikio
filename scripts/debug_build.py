@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and verify the installable SungMobile debug APK.
+"""Build and verify the installable Hibikio debug APK.
 
 Run from the project root with ``python3 scripts/debug_build.py``. The script
 runs only the app's debug assembly task; it does not run tests or lint.
@@ -17,7 +17,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = "com.karthi.sungmobile.stage0"
+PACKAGE = "com.haimiyakurotsuki.hibikio.stage0"
 BADGING = re.compile(r"package: name='([^']+)' versionCode='(\d+)' versionName='([^']+)'")
 
 

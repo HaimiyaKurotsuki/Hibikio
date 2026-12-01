@@ -12,8 +12,8 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--apk', type=Path, required=True)
 parser.add_argument('--tag', required=True, help='Exact GitHub release tag, e.g. v0.12.1')
 parser.add_argument('--aapt', required=True, help='SDK build-tools aapt path')
-parser.add_argument('--package-name', choices=['com.karthi.sungmobile', 'com.karthi.sungmobile.stage0'],
-                    default='com.karthi.sungmobile', help='Package expected in this APK (default: production)')
+parser.add_argument('--package-name', choices=['com.haimiyakurotsuki.hibikio', 'com.haimiyakurotsuki.hibikio.stage0'],
+                    default='com.haimiyakurotsuki.hibikio', help='Package expected in this APK (default: production)')
 parser.add_argument('--output', type=Path, default=Path('update.json'))
 parser.add_argument('--build-output', type=Path,
                     help='Optional build.json output with release provenance for this APK')
@@ -36,7 +36,7 @@ if args.apk.stat().st_size > 150 * 1024 * 1024:
 with args.apk.open('rb') as apk:
     digest = hashlib.file_digest(apk, 'sha256').hexdigest()
 manifest = dict(versionCode=int(code), versionName=name, packageName=package,
-    apkUrl=f'https://github.com/k-karthikn/SungMobile/releases/download/{quote(args.tag)}/{quote(args.apk.name)}',
+    apkUrl=f'https://github.com/HaimiyaKurotsuki/Hibikio/releases/download/{quote(args.tag)}/{quote(args.apk.name)}',
     sha256=digest)
 args.output.write_text(json.dumps(manifest, indent=2) + '\n')
 if args.build_output is not None:

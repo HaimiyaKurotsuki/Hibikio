@@ -1,7 +1,7 @@
 plugins { alias(libs.plugins.android.library) }
 
 android {
-    namespace = "com.karthi.sungmobile.core.playback"
+    namespace = "com.haimiyakurotsuki.hibikio.core.playback"
     compileSdk { version = release(37) }
     defaultConfig { minSdk = 26 }
     testOptions.unitTests.isIncludeAndroidResources = true

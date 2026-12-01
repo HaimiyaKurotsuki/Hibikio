@@ -1,6 +1,6 @@
-# SungMobile
+# Hibikio
 
-SungMobile is a Kotlin and Jetpack Compose music player for Android. It combines YouTube music discovery and playback, songs stored on the device, a local library, and listening statistics in a Material 3 interface. The project draws on the [Sung desktop app](https://github.com/k-karthikn/Sung) and uses [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor) for YouTube access.
+Hibikio is a Kotlin and Jetpack Compose music player for Android. It combines YouTube music discovery and playback, songs stored on the device, a local library, and listening statistics in a Material 3 interface. The project uses [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor) for YouTube access.
 
 The source version is declared in [`app/build.gradle.kts`](app/build.gradle.kts). A source version is not a claim that the current checkout has been published or tested on every device. Before distributing another update, use a version code higher than every production APK already distributed.
 
@@ -9,7 +9,7 @@ The source version is declared in [`app/build.gradle.kts`](app/build.gradle.kts)
 - Browse Home recommendations, search songs, albums, artists and playlists, and play collections through a service-owned queue.
 - Control playback from the Now Playing screen, mini-player and Android media controls. The player supports queue editing, shuffle, repeat, playback speed, a sleep timer and resume points.
 - Save likes and playlists; browse local audio and downloads; review recent listening, smart mixes and listening statistics.
-- Connect a Spotify account to preview and import saved tracks or playlists. SungMobile matches tracks to its playable YouTube Music catalog and saves the matches as a SungMobile playlist or likes; Spotify audio is not imported.
+- Connect a Spotify account to preview and import saved tracks or playlists. Hibikio matches tracks to its playable YouTube Music catalog and saves the matches as a Hibikio playlist or likes; Spotify audio is not imported.
 - View synced or plain lyrics when a source is available. The Now Playing lyric preview is hidden when none can be found.
 - Choose Material 3 colors, artwork accents and other appearance options in Settings.
 - Export and import a JSON backup of preferences, likes, playlists, smart playlists and qualified listening history. The backup does **not** contain audio files or downloaded music; keep those files separately. Import keeps existing library items.
@@ -32,13 +32,13 @@ python3 scripts/debug_build.py
 ./gradlew test :app:lintDebug
 ```
 
-The debug-build script runs only `:app:assembleDebug`, then checks the APK package, signature, alignment and version. The APK is `app/build/outputs/apk/debug/app-debug.apk`. Its application ID is `com.karthi.sungmobile.stage0`, so it installs separately from the production app (`com.karthi.sungmobile`) and has separate app data. If your terminal does not use Android Studio's JBR automatically, set `JAVA_HOME` to its `jbr` directory before building.
+The debug-build script runs only `:app:assembleDebug`, then checks the APK package, signature, alignment and version. The APK is `app/build/outputs/apk/debug/app-debug.apk`. Its application ID is `com.haimiyakurotsuki.hibikio.stage0`, so it installs separately from the production app (`com.haimiyakurotsuki.hibikio`) and has separate app data. If your terminal does not use Android Studio's JBR automatically, set `JAVA_HOME` to its `jbr` directory before building.
 
 Host tests do not require live network access. Live provider probes are opt-in with `-Plive=true`; see [`docs/PLAYBACK_GUIDE.md`](docs/PLAYBACK_GUIDE.md). Automated device tests require a connected device, and passing host tests or lint does not replace a phone acceptance check.
 
 ## Build a production APK and update manifest
 
-Local production builds use the signing configuration at `~/.android/sungmobile-release/signing.properties`; the GitHub workflow uses repository secrets instead. Keep both the configuration and its private key outside the repository. An update must use the same production application ID and signing key as the installed app.
+Local production builds use the signing configuration at `~/.android/hibikio-release/signing.properties`; the GitHub workflow uses repository secrets instead. Keep both the configuration and its private key outside the repository. An update must use the same production application ID and signing key as the installed app.
 
 1. From a clean `main` checkout, run the release helper with the new version name:
 
@@ -60,7 +60,7 @@ If you already have a signed production APK, `python3 scripts/production_build.p
 | [`core:playback`](core/playback) | Queue coordination, Media3 playback and media session integration. |
 | [`core:data`](core/data) | Room, DataStore, backups, history, local library and repositories. |
 | [`core:designsystem`](core/designsystem) | Theme, icons, artwork and shared Compose controls. |
-| [`app`](app) | Android app wiring, navigation and feature screens under `app/src/main/java/com/karthi/sungmobile/feature/`. |
+| [`app`](app) | Android app wiring, navigation and feature screens under `app/src/main/java/com/haimiyakurotsuki/hibikio/feature/`. |
 
 Keep feature UI in its feature package and reusable storage/data logic in `core:data`; see [`AGENTS.md`](AGENTS.md). Current contributor and maintainer guidance is indexed in [`docs/README.md`](docs/README.md).
 
@@ -68,4 +68,4 @@ New contributors can start with [`CONTRIBUTE.md`](CONTRIBUTE.md) for setup and c
 
 ## License
 
-SungMobile is licensed under [GPL-3.0-or-later](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for dependencies and assets. Check notices and corresponding-source requirements before public distribution.
+Hibikio is licensed under [GPL-3.0-or-later](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for dependencies and assets. Check notices and corresponding-source requirements before public distribution.

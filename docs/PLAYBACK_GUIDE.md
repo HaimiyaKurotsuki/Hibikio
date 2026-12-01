@@ -1,6 +1,6 @@
 # Playback and library guide
 
-The UI can be redesigned without moving playback logic. There is one live engine, owned by `SungPlaybackService`, and screens use `PlaybackControl` through `PlaybackConnection`.
+The UI can be redesigned without moving playback logic. There is one live engine, owned by `HibikioPlaybackService`, and screens use `PlaybackControl` through `PlaybackConnection`.
 
 ## Where to work
 
@@ -17,16 +17,16 @@ The UI can be redesigned without moving playback logic. There is one live engine
 | `core/data/.../db/` | Room entities, DAO and database. Java annotation processing keeps this small schema independent of a new Kotlin compiler plugin. |
 | `core/data/.../queue/RoomQueueStore.kt` | Maps database rows to model snapshots on the IO dispatcher. |
 | `core/data/.../settings/SettingsRepository.kt` | DataStore preferences and their migration rules. |
-| `app/.../playback/SungPlaybackService.kt` | Creates/releases the engine, session and persistence observer. |
+| `app/.../playback/HibikioPlaybackService.kt` | Creates/releases the engine, session and persistence observer. |
 | `app/.../playback/PlaybackSessionCallback.kt` | Controller permissions, queue input and custom queue commands. |
 | `app/.../playback/PlaybackConnection.kt` | Screen-side MediaController lifecycle and command forwarding. |
 | `app/.../playback/SessionStateMapper.kt` | Converts controller state into typed screen state. |
 | `app/.../app/AppContainer.kt` | Shared provider, repositories and application-lifetime background writes. |
-| `app/.../app/SungViewModel.kt` | Catalog requests and selecting a snapshot of loaded songs; does not own or release audio. |
+| `app/.../app/HibikioViewModel.kt` | Catalog requests and selecting a snapshot of loaded songs; does not own or release audio. |
 | `app/.../feature/queue/QueueScreen.kt` | Simple queue list and actions. |
 | `app/.../feature/player/QueueControls.kt` | Previous/next, repeat/shuffle and queue navigation. |
 
-Paths above are relative to the repository. Kotlin package roots are `com/karthi/sungmobile` and `com/karthi/sungmobile/core`.
+Paths above are relative to the repository. Kotlin package roots are `com/haimiyakurotsuki/hibikio` and `com/haimiyakurotsuki/hibikio/core`.
 
 ## Adding a screen
 
@@ -64,11 +64,11 @@ Use `CatalogItem.libraryKey()` only for validated YouTube songs. A liked video i
 
 The service owns `HistoryRecording`; UI and activities must not measure listening time. It uses monotonic elapsed time and persists bounded checkpoints. Repositories compare the captured history epoch inside each write transaction, so an old recorder or search submission cannot restore data cleared or suppressed by a newer privacy setting. Private mode affects listening and search history; queue recovery still persists.
 
-Library browser/actions and history each have separate ViewModels. `LibraryHost` supplies shared song actions to Search, Now Playing and Queue through a CompositionLocal. Keep catalog requests in `SungViewModel`, playback mutations behind `PlaybackControl`, and UI state out of Room DAOs.
+Library browser/actions and history each have separate ViewModels. `LibraryHost` supplies shared song actions to Search, Now Playing and Queue through a CompositionLocal. Keep catalog requests in `HibikioViewModel`, playback mutations behind `PlaybackControl`, and UI state out of Room DAOs.
 
 ## Catalog and discovery
 
-`SungViewModel` now owns Search only. Use `CollectionViewModel.open(CollectionRoute(...))` for online details and `LinkIntakeViewModel.receive` for pasted/shared links. Neither starts audio. The activity supplies `SavedStateHandle` through its ViewModel factory; do not create feature ViewModels in composables.
+`HibikioViewModel` now owns Search only. Use `CollectionViewModel.open(CollectionRoute(...))` for online details and `LinkIntakeViewModel.receive` for pasted/shared links. Neither starts audio. The activity supplies `SavedStateHandle` through its ViewModel factory; do not create feature ViewModels in composables.
 
 For a complete online collection action, call `CollectionActionsViewModel.begin(details, action)`. It loads through the pure `CollectionBatchLoader`, then commits a validated snapshot through the existing `PlaybackControl`. Handle partial batches through its dialog; do not directly play a first page while labelling it as the whole playlist. `CatalogEntry.id` identifies a loaded occurrence and must be used for collection row keys. `CatalogItem.id` still identifies the song and may repeat.
 

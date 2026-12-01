@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Sung</string>
+    <string name="app_name">Hibikio</string>
     <string name="search_hint">Search music or paste a link</string>
     <string name="songs">Songs</string>
     <string name="albums">Albums</string>
@@ -62,7 +62,7 @@
     <string name="back_ten">−10 sec</string>
     <string name="back_ten_short">−10</string>
     <string name="forward_ten_short">+10</string>
-    <string name="background_notice">Playback continues when you leave Sung or lock the screen.</string>
+    <string name="background_notice">Playback continues when you leave Hibikio or lock the screen.</string>
     <string name="queue_count">Queue (%1$d)</string>
     <string name="expand_queue">Expand queue</string>
     <string name="collapse_queue">Collapse queue</string>
@@ -92,7 +92,7 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="colors">Colors</string>
-    <string name="colors_blue">Sung blue</string>
+    <string name="colors_blue">Hibikio blue</string>
     <string name="colors_wallpaper">Wallpaper</string>
     <string name="reduce_motion">Reduce motion</string>
     <string name="lyrics">Lyrics</string>

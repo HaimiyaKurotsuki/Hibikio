@@ -1,6 +1,6 @@
-# Contributing to SungMobile
+# Contributing to Hibikio
 
-Thanks for taking the time to improve SungMobile. This guide covers the project layout, local checks, and the rules that help keep changes safe for playback and user data.
+Thanks for taking the time to improve Hibikio. This guide covers the project layout, local checks, and the rules that help keep changes safe for playback and user data.
 
 ## Before you start
 
@@ -21,7 +21,7 @@ sdk.dir=/absolute/path/to/Android/Sdk
 
 Alternatively, set `ANDROID_HOME`. Do not commit `local.properties`.
 
-The debug app uses application ID `com.karthi.sungmobile.stage0`; the production app uses `com.karthi.sungmobile`. They install separately and have separate app data.
+The debug app uses application ID `com.haimiyakurotsuki.hibikio.stage0`; the production app uses `com.haimiyakurotsuki.hibikio`. They install separately and have separate app data.
 
 ## Build and check changes
 
@@ -40,9 +40,9 @@ The GitHub Actions workflow runs `test` and `:app:lintDebug` for pull requests a
 
 ## Keep changes focused
 
-- Keep each file focused on one responsibility. Put feature screens and controls in `app/src/main/java/com/karthi/sungmobile/feature/<feature>/`.
+- Keep each file focused on one responsibility. Put feature screens and controls in `app/src/main/java/com/haimiyakurotsuki/hibikio/feature/<feature>/`.
 - Put reusable data formats, validation, repositories, and database access in `core/data`, in separate descriptive files.
-- Keep app wiring in `app/AppContainer.kt` and `app/SungRoot.kt` small. Put feature behavior in its feature package.
+- Keep app wiring in `app/AppContainer.kt` and `app/HibikioRoot.kt` small. Put feature behavior in its feature package.
 - Follow existing module boundaries and reuse existing models and helpers instead of duplicating behavior.
 - Prefer clear names, small functions, and explicit data models. Avoid unrelated formatting or dependency changes in a feature fix.
 - Before removing an Android resource, search Kotlin, XML, the manifest, and resource-to-resource references. Keep source assets when they document or generate runtime assets, even if the app does not load the source file directly.

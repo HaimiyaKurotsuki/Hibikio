@@ -26,7 +26,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "SungMobile"
+rootProject.name = "Hibikio"
 include(":app")
 include(":core:model", ":core:youtube", ":core:playback")
 include(":core:designsystem")

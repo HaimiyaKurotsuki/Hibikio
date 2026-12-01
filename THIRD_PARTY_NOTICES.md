@@ -1,6 +1,6 @@
 # Third-party notices — Stage 2
 
-SungMobile uses GPL-3.0-or-later for its original application code. The full GPL version 3 text is in `LICENSE`; the application permits version 3 or any later version. Dependencies retain their own licenses and copyrights.
+Hibikio uses GPL-3.0-or-later for its original application code. The full GPL version 3 text is in `LICENSE`; the application permits version 3 or any later version. Dependencies retain their own licenses and copyrights.
 
 ## Primary runtime components
 
@@ -22,7 +22,7 @@ NewPipeExtractor also brings nanojson (MIT), jsoup (MIT), protobuf-javalite (BSD
 
 ## Reference and assets
 
-The Spotify web-session connector and account-library import, YouTube Music Home feed extraction, and lyrics timing integration in SungMobile are adapted from [LastWave-Native](https://github.com/Clash-Projects/LastWave-Native), Copyright the LastWave-Native contributors, under GPL-3.0. SungMobile is GPL-3.0-or-later, which permits these adaptations. The lyrics screen queries the independent [BetterLyrics API](https://lyrics-api.boidu.dev) for word-timed TTML using song title and artist. When Spotify's player bundle cannot be read, the connector fetches OTP secret data from [spot-secrets-go](https://github.com/xyloflake/spot-secrets-go), whose repository is licensed AGPL-3.0. These upstream projects are independent and are not endorsed by Spotify, YouTube, or Apple. Spotify's web-player token and private library-query flows, YouTube Music's browse responses, and community lyric APIs may change.
+The Spotify web-session connector and account-library import, YouTube Music Home feed extraction, and lyrics timing integration in Hibikio are adapted from [LastWave-Native](https://github.com/Clash-Projects/LastWave-Native), Copyright the LastWave-Native contributors, under GPL-3.0. Hibikio is GPL-3.0-or-later, which permits these adaptations. The lyrics screen queries the independent [BetterLyrics API](https://lyrics-api.boidu.dev) for word-timed TTML using song title and artist. When Spotify's player bundle cannot be read, the connector fetches OTP secret data from [spot-secrets-go](https://github.com/xyloflake/spot-secrets-go), whose repository is licensed AGPL-3.0. These upstream projects are independent and are not endorsed by Spotify, YouTube, or Apple. Spotify's web-player token and private library-query flows, YouTube Music's browse responses, and community lyric APIs may change.
 
 The Sung Linux code and documentation informed behavior and architecture. Stage 1 converts 14 of its Material Symbols Rounded SVG files to Android vectors, preserving path data and the original viewBox translation. Material Symbols are Google assets under Apache-2.0: [upstream](https://github.com/google/material-design-icons). A full license is bundled at `core/designsystem/src/main/assets/licenses/MaterialSymbols-LICENSE.txt`. The launcher remains the Android Studio template icon.
 
