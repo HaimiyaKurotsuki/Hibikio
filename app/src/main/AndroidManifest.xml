@@ -29,6 +29,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Hibikio">
+        <meta-data android:name="com.google.mlkit.vision.DEPENDENCIES" android:value="barcode_ui" />
         <service android:name=".updates.UpdateJobService" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true" />
         <service android:name=".feature.download.AudioDownloadJob" android:permission="android.permission.BIND_JOB_SERVICE"
             android:exported="false" tools:targetApi="34" />
@@ -43,6 +44,9 @@
         </provider>
         <provider android:name=".feature.local.LocalArtworkFileProvider" android:authorities="${applicationId}.artwork" android:exported="false" android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/artwork_paths" />
+        </provider>
+        <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.playlistshare" android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/playlist_share_paths" />
         </provider>
         <!-- Media3 system controllers connect here. PlaybackSessionCallback rejects untrusted UIDs. -->
         <service android:name=".playback.HibikioPlaybackService" tools:ignore="ExportedService"
@@ -70,6 +74,12 @@
                 <data android:host="m.youtube.com" />
                 <data android:host="music.youtube.com" />
                 <data android:host="youtu.be" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="hibikio" android:host="playlist" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

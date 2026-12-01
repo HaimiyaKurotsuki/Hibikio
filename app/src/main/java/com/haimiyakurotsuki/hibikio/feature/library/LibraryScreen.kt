@@ -1,6 +1,7 @@
 package com.haimiyakurotsuki.hibikio.feature.library
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.ExperimentalFoundationApi
 import com.haimiyakurotsuki.hibikio.feature.library.components.*
 import com.haimiyakurotsuki.hibikio.core.designsystem.icon.*
 import androidx.compose.foundation.layout.*
@@ -15,16 +16,20 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.haimiyakurotsuki.hibikio.core.designsystem.theme.LocalHibikioMotionEnabled
 import com.haimiyakurotsuki.hibikio.core.designsystem.component.HibikioLoading
+import com.haimiyakurotsuki.hibikio.core.designsystem.component.HibikioNotice
 import com.haimiyakurotsuki.hibikio.core.model.library.*
 import com.haimiyakurotsuki.hibikio.feature.home.HomeState
+import com.haimiyakurotsuki.hibikio.feature.playlistshare.PlaylistShareViewModel
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun LibraryScreen(browser: LibraryBrowserViewModel, page: LibraryPage, actions: LibraryActionsViewModel,
     advanced: AdvancedLibraryViewModel, advancedState: AdvancedLibraryState,
     openSettings: () -> Unit, modifier: Modifier = Modifier, openSessions: () -> Unit = {},
     openSearch: () -> Unit = {}, home: HomeState = HomeState(), connected: Boolean = true,
     localContent: @Composable (Modifier) -> Unit = {}, refreshMixes: () -> Unit = {},
-    playlistGeneratorContent: (@Composable (Modifier, () -> Unit) -> Unit)? = null) {
+    playlistGeneratorContent: (@Composable (Modifier, () -> Unit) -> Unit)? = null,
+    sharing: PlaylistShareViewModel? = null) {
     var mixesSelected by rememberSaveable { mutableStateOf(false) }
     var localSelected by rememberSaveable { mutableStateOf(false) }
     var generatorOpen by rememberSaveable { mutableStateOf(false) }
@@ -82,25 +87,32 @@ fun LibraryScreen(browser: LibraryBrowserViewModel, page: LibraryPage, actions: 
     if (create) PlaylistNameDialog("Create playlist", dismiss = { create = false }, save = { actions.create(it) })
     remove?.let { ids -> ConfirmLibraryChange("Remove selected songs?", "Only these playlist entries will be removed.",
         { remove = null }, { playlist?.let { actions.remove(it.id, ids) }; selected = emptySet() }) }
-    LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        item("library_header") {
+    val destination = when {
+        mixesSelected -> LibraryDestination.MIXES
+        collection == LibraryCollection.Likes -> LibraryDestination.LIKED
+        collection == LibraryCollection.Recent -> LibraryDestination.RECENTS
+        else -> LibraryDestination.PLAYLISTS
+    }
+    val selectTab: (LibraryDestination) -> Unit = { target ->
+        when (target) {
+            LibraryDestination.LOCAL -> { localSelected = true; mixesSelected = false }
+            LibraryDestination.MIXES -> mixesSelected = true
+            LibraryDestination.SESSIONS -> openSessions()
+            LibraryDestination.LIKED -> { mixesSelected = false; browser.open(LibraryCollection.Likes) }
+            LibraryDestination.PLAYLISTS -> { mixesSelected = false; browser.open(null) }
+            LibraryDestination.RECENTS -> { mixesSelected = false; browser.open(LibraryCollection.Recent) }
+        }
+    }
+    val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+    LazyColumn(modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        item("library_header") { LibraryTitle(openSettings, openSearch) }
+        stickyHeader("library_tabs") {
+            Surface(color = MaterialTheme.colorScheme.background) {
+                LibraryTabs(destination, selectTab, Modifier.padding(vertical = 2.dp))
+            }
+        }
+        item("library_controls") {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                val destination = when {
-                    mixesSelected -> LibraryDestination.MIXES
-                    collection == LibraryCollection.Likes -> LibraryDestination.LIKED
-                    collection == LibraryCollection.Recent -> LibraryDestination.RECENTS
-                    else -> LibraryDestination.PLAYLISTS
-                }
-                LibraryHeader(destination, { target ->
-                    when (target) {
-                        LibraryDestination.LOCAL -> { localSelected = true; mixesSelected = false }
-                        LibraryDestination.MIXES -> mixesSelected = true
-                        LibraryDestination.SESSIONS -> openSessions()
-                        LibraryDestination.LIKED -> { mixesSelected = false; browser.open(LibraryCollection.Likes) }
-                        LibraryDestination.PLAYLISTS -> { mixesSelected = false; browser.open(null) }
-                        LibraryDestination.RECENTS -> { mixesSelected = false; browser.open(LibraryCollection.Recent) }
-                    }
-                }, openSettings, openSearch)
                 if (!mixesSelected) {
                     if (collection == null && playlistGeneratorContent != null) {
                         Surface(shape = MaterialTheme.shapes.extraLarge,
@@ -120,16 +132,27 @@ fun LibraryScreen(browser: LibraryBrowserViewModel, page: LibraryPage, actions: 
                         }
                     }
                     if (playlist != null) {
-                        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                            IconButton({ browser.open(null) }) { HibikioIcon(HibikioSymbol.Back, "Back to playlists") }
-                            Text(page.title, style = MaterialTheme.typography.headlineSmall)
+                        Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainer) {
+                            Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp),
+                                verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                                    IconButton({ browser.open(null) }) { HibikioIcon(HibikioSymbol.Back, "Back to playlists") }
+                                    Text(page.title, Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall)
+                                    IconButton({ sharing?.prepare(playlist.id) }, enabled = sharing != null) {
+                                        HibikioIcon(HibikioSymbol.Share, "Share ${page.title}")
+                                    }
+                                }
+                                Text("${page.songs.size} songs shown", Modifier.padding(start = 48.dp, end = 16.dp),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
                         }
-                        TextButton({ advanced.openCleanup(playlist.id) }) { Text("Cleanup & versions") }
+                        TextButton({ advanced.openCleanup(playlist.id) }) { Text("Manage versions and unavailable songs") }
                     }
                     if (collection == null) {
                         LibraryPlaylistControls(page.query.filter, browser::filter,
                             page.query.sort, browser::sort, filtersExpanded,
-                            { filtersExpanded = !filtersExpanded }, { create = true })
+                            { filtersExpanded = !filtersExpanded }, { create = true }, { sharing?.requestScan() })
                     } else {
                         LibraryListControls(page.query.filter, when (collection) {
                             LibraryCollection.Likes -> "Filter liked songs"
@@ -148,9 +171,14 @@ fun LibraryScreen(browser: LibraryBrowserViewModel, page: LibraryPage, actions: 
                     if (page.error) { Text("Could not load the library."); TextButton(browser::retry) { Text("Retry") } }
                     if (page.loading) HibikioLoading(label = "Loading library…")
                     if (!page.loading && !page.error && page.songs.isEmpty() && page.playlists.isEmpty()) {
-                        Text(if (page.query.filter.isNotBlank()) "No matches. Try a different filter."
-                            else "No items yet. Like songs or create a playlist to save them here.",
-                            Modifier.padding(vertical = 24.dp), style = MaterialTheme.typography.bodyLarge)
+                        if (page.query.filter.isNotBlank()) HibikioNotice("No matches",
+                            "Change the filter or sort to see more of your library.",
+                            "Clear filter", { browser.filter("") })
+                        else HibikioNotice(
+                            if (collection == null) "Your library is empty" else "Nothing saved here yet",
+                            if (collection == null) "Create a playlist or find music to build your library."
+                            else "Find music and save it here to listen again.",
+                            "Find music", openSearch)
                     }
                 }
             }
@@ -159,8 +187,27 @@ fun LibraryScreen(browser: LibraryBrowserViewModel, page: LibraryPage, actions: 
             LibraryMixesContent(home, smart, connected, actions, refreshMixes, advanced::openSmart,
                 advanced::openSmartList)
         }
-        if (!mixesSelected) items(page.playlists, key = { "playlist:${it.id}" }, contentType = { "playlist" }) { item ->
-            PlaylistRow(item, { browser.open(LibraryCollection.Playlist(item.id)) }, actions)
+        if (!mixesSelected && collection == null && page.playlists.isNotEmpty()) item("playlist_browser", "playlist_browser") {
+            BoxWithConstraints {
+                val open: (LocalPlaylist) -> Unit = { item -> browser.open(LibraryCollection.Playlist(item.id)) }
+                val share: (LocalPlaylist) -> Unit = { item -> sharing?.prepare(item.id) }
+                if (maxWidth >= 640.dp) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        page.playlists.chunked(2).forEach { pair ->
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                pair.forEach { item ->
+                                    PlaylistRow(item, { open(item) }, actions, { share(item) }, Modifier.weight(1f))
+                                }
+                                if (pair.size == 1) Spacer(Modifier.weight(1f))
+                            }
+                        }
+                    }
+                } else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    page.playlists.forEach { item ->
+                        PlaylistRow(item, { open(item) }, actions, { share(item) })
+                    }
+                }
+            }
         }
         if (!mixesSelected) items(page.songs, key = { "song:${it.rowId}" }, contentType = { "song" }) { row ->
             LibrarySongRow(row, row.rowId in selected, { selected = if (it) selected + row.rowId else selected - row.rowId },

@@ -18,6 +18,7 @@ import com.haimiyakurotsuki.hibikio.feature.convenience.ConvenienceViewModel
 import com.haimiyakurotsuki.hibikio.feature.spotify.SpotifyLibraryImportViewModel
 import com.haimiyakurotsuki.hibikio.feature.playlistgenerator.PlaylistGeneratorViewModel
 import com.haimiyakurotsuki.hibikio.feature.streak.StreakViewModel
+import com.haimiyakurotsuki.hibikio.feature.playlistshare.PlaylistShareViewModel
 import com.haimiyakurotsuki.hibikio.navigation.LinkIntakeViewModel
 import com.haimiyakurotsuki.hibikio.playback.PlaybackConnection
 import kotlinx.coroutines.*
@@ -62,6 +63,7 @@ class MainActivity : ComponentActivity() {
         PlaylistGeneratorViewModel(container.catalog, container.playlistCandidates,
             container.recommendationProfile, container.settings, container.library, catalog.player)
     } }
+    private val playlistSharing by lazy { obtain(PlaylistShareViewModel::class.java) { PlaylistShareViewModel(container.library) } }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -69,13 +71,17 @@ class MainActivity : ComponentActivity() {
         catalog.onSearchSubmitted = history::submitted
         catalog.onOpenLink = links::receive
         catalog.onOpenCollection = { collection.open(CollectionRoute(it.url, it.title, it.kind, artworkUrl = it.artworkUrl)) }
-        if (savedInstanceState == null) links.receive(intent)
+        if (savedInstanceState == null) receiveSharedIntent(intent)
         setContent { HibikioRoot(window, container, catalog, library, libraryActions, advancedLibrary, history, home,
-            discovery, streak, collection, collectionActions, links, lyrics, convenience, spotifyLibraryImport, playlistGenerator) }
+            discovery, streak, collection, collectionActions, links, lyrics, convenience, spotifyLibraryImport, playlistGenerator, playlistSharing) }
     }
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        links.receive(intent)
+        receiveSharedIntent(intent)
+    }
+
+    private fun receiveSharedIntent(intent: Intent) {
+        if (!playlistSharing.receive(intent)) links.receive(intent)
     }
 }

@@ -96,6 +96,8 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.coil.compose)
     implementation(libs.coroutines.android)
+    implementation(libs.zxing.core)
+    implementation(libs.google.code.scanner)
     testImplementation(libs.junit)
     testImplementation(libs.coroutines.test)
     testImplementation(libs.robolectric)

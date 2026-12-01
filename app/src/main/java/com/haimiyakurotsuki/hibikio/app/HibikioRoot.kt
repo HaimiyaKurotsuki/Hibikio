@@ -25,6 +25,8 @@ import com.haimiyakurotsuki.hibikio.feature.spotify.SpotifyLibraryImportViewMode
 import com.haimiyakurotsuki.hibikio.feature.playlistgenerator.PlaylistGeneratorViewModel
 import com.haimiyakurotsuki.hibikio.feature.playlistgenerator.PlaylistGeneratorScreen
 import com.haimiyakurotsuki.hibikio.feature.streak.*
+import com.haimiyakurotsuki.hibikio.feature.playlistshare.PlaylistShareHost
+import com.haimiyakurotsuki.hibikio.feature.playlistshare.PlaylistShareViewModel
 import com.haimiyakurotsuki.hibikio.core.model.discovery.RecommendationPreferences
 import kotlinx.coroutines.launch
 
@@ -36,7 +38,8 @@ fun HibikioRoot(window: Window, container: AppContainer, model: HibikioViewModel
     streak: StreakViewModel,
     collection: CollectionViewModel, collectionActions: CollectionActionsViewModel, links: LinkIntakeViewModel,
     lyrics: LyricsViewModel, convenience: ConvenienceViewModel,
-    spotifyLibraryImport: SpotifyLibraryImportViewModel, playlistGenerator: PlaylistGeneratorViewModel) {
+    spotifyLibraryImport: SpotifyLibraryImportViewModel, playlistGenerator: PlaylistGeneratorViewModel,
+    playlistSharing: PlaylistShareViewModel) {
     val catalog by model.catalogState.collectAsStateWithLifecycle()
     val chrome = remember(model.player) { model.player.state.chromeUpdates() }
     val initialPlayback = remember(model.player) { model.player.state.value.withoutClock() }
@@ -76,7 +79,7 @@ fun HibikioRoot(window: Window, container: AppContainer, model: HibikioViewModel
         SideEffect { WindowCompat.getInsetsController(window, view).apply {
             isAppearanceLightStatusBars = light; isAppearanceLightNavigationBars = light
         } }
-        DownloadHost { LibraryHost(container.library, libraryActions, player) {
+        PlaylistShareHost(playlistSharing) { DownloadHost { LibraryHost(container.library, libraryActions, player) {
             val libraryUi = LocalLibraryUi.current
             LaunchedEffect(saveBatch) { saveBatch?.let { libraryUi.add(it); collectionActions.savedHandled() } }
             HibikioApp(catalog, player,
@@ -98,7 +101,7 @@ fun HibikioRoot(window: Window, container: AppContainer, model: HibikioViewModel
                         },
                         playlistGeneratorContent = { generatorModifier, close ->
                             PlaylistGeneratorScreen(playlistGenerator, player.track, close, generatorModifier)
-                        })
+                        }, sharing = playlistSharing)
                 },
                 historyContent = { modifier, back -> HistoryScreen(policy, history, back, modifier) },
                 privateMode = policy?.privateMode == true, historyError = historyError,
@@ -182,6 +185,6 @@ fun HibikioRoot(window: Window, container: AppContainer, model: HibikioViewModel
                 }, livePlayback = model.player.state)
             CollectionOperationDialog(operation, collectionActions)
             LinkIntakeDialog(intake, links::dismiss) { link -> collection.open(CollectionRoute(link.url, link.label, startMs = link.startMs)) }
-        } }
+        } } }
     }
 }
