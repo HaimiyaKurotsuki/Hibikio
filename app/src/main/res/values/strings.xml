@@ -52,7 +52,6 @@
     <string name="open_player">Listen</string>
     <string name="home_search_hint">Search music or paste a YouTube link</string>
     <string name="home_search_short">Search music</string>
-    <string name="home_search_prompt">Search songs, artists, or links</string>
     <string name="from_collection">From this collection</string>
     <string name="from_search">From your search</string>
     <string name="home_empty_title">Start with a song</string>

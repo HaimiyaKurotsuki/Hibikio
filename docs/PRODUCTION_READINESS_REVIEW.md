@@ -4,8 +4,8 @@ This page tracks release risks that need device evidence or measured investigati
 
 ## Current source status — 2 December 2026
 
-- Source configuration: **0.17.2**, version code **53**, plus unreleased playlist-sharing and Material 3 UI work. The Home, Search, Library, and Now Playing screens have been redesigned and checked through rendered Compose output. This does not assert that the working tree has been built as a production APK, installed, or published.
-- The latest release record is **0.17.2**, code **53**. Check every distributed APK and choose a higher production version code before publishing the unreleased work.
+- Source configuration: **0.18.0**, version code **54**, with **0.18.1** restoring the pre-0.18 interface while keeping playlist sharing. The 0.18.0 release was built and published by GitHub Actions; this does not assert that any release APK has been installed or exercised on a device.
+- The latest release record is **0.18.0**, code **54**. The next release must use a higher production version code; `0.18.1` uses **55**.
 - Device: POCO M6 Pro 5G (`23076PC4BI`), Android 15 / API 35. The last instrumentation install attempt was blocked by `INSTALL_FAILED_USER_RESTRICTED`; it ran zero tests. Approve USB app installation before retrying.
 - Debug lint passes. After removing unreferenced strings and obsolete launcher assets, it reports no unused-resource findings. Other findings concern KTX and dependency suggestions, launcher guidance, or platform/configuration checks.
 - The GitHub Actions workflow is configured for host tests and debug lint. Confirm its status in GitHub before relying on it as a release gate.

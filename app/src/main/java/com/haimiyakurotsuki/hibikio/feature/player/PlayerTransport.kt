@@ -32,7 +32,7 @@ internal fun PlayerTransport(state: PlaybackState, actions: PlayerActions) {
     })
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val compact = maxWidth < 310.dp
-        val sideSize = if (compact) 56.dp else 62.dp
+        val sideWidth = if (compact) 52.dp else 64.dp
         val playSize = if (compact) 72.dp else 80.dp
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween) {
@@ -45,14 +45,14 @@ internal fun PlayerTransport(state: PlaybackState, actions: PlayerActions) {
                     })
                 })
             FilledTonalIconButton(onClick = actions.previous, shapes = IconButtonDefaults.shapes(),
-                modifier = Modifier.size(sideSize).testTag("previous_track"),
+                modifier = Modifier.width(sideWidth).height(playSize).testTag("previous_track"),
                 enabled = queue.current != null) {
                 HibikioIcon(HibikioSymbol.SkipPrevious, stringResource(R.string.previous_track), Modifier.size(28.dp))
             }
             ExpressivePlayButton(state, actions.toggle, Modifier.testTag("play_pause"),
                 size = playSize, iconSize = 34.dp)
             FilledTonalIconButton(onClick = actions.next, shapes = IconButtonDefaults.shapes(),
-                modifier = Modifier.size(sideSize).testTag("next_track"),
+                modifier = Modifier.width(sideWidth).height(playSize).testTag("next_track"),
                 enabled = queue.nextId(false) != null) {
                 HibikioIcon(HibikioSymbol.SkipNext, stringResource(R.string.next_track), Modifier.size(28.dp))
             }

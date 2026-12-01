@@ -11,15 +11,14 @@ import com.haimiyakurotsuki.hibikio.core.model.library.LocalPlaylist
 
 @Composable
 internal fun PlaylistRow(playlist: LocalPlaylist, open: () -> Unit, actions: LibraryActionsViewModel,
-    share: () -> Unit, modifier: Modifier = Modifier) {
+    share: () -> Unit) {
     var menu by remember { mutableStateOf(false) }
     var rename by remember { mutableStateOf(false) }
     var delete by remember { mutableStateOf(false) }
     if (rename) PlaylistNameDialog("Rename playlist", playlist.name, dismiss = { rename = false }, save = { actions.rename(playlist.id, it) })
     if (delete) ConfirmLibraryChange("Delete playlist?", "Its local versions will also be deleted. Songs in Likes and the playing queue will remain.",
         { delete = false }, { actions.delete(playlist.id) })
-    Surface(onClick = open, modifier = modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface,
-        shape = MaterialTheme.shapes.large) {
+    Surface(onClick = open, color = MaterialTheme.colorScheme.surfaceContainerLow, shape = MaterialTheme.shapes.extraLarge) {
         Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.secondaryContainer) {
@@ -27,9 +26,7 @@ internal fun PlaylistRow(playlist: LocalPlaylist, open: () -> Unit, actions: Lib
             }
             Column(Modifier.weight(1f)) {
                 Text(playlist.name, style = MaterialTheme.typography.titleMedium)
-                Text("${playlist.songCount} songs${if (playlist.pinned) " • Pinned" else ""}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("${playlist.songCount} songs${if (playlist.pinned) " • Pinned" else ""}")
             }
             Box {
                 IconButton({ menu = true }) { HibikioIcon(HibikioSymbol.More, "Options for ${playlist.name}") }

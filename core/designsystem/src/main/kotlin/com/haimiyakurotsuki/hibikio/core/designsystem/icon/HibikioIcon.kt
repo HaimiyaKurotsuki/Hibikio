@@ -4,7 +4,6 @@ import androidx.annotation.DrawableRes
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import com.haimiyakurotsuki.hibikio.core.designsystem.R
 
@@ -21,14 +20,11 @@ enum class HibikioSymbol(@param:DrawableRes val resource: Int) {
     Shuffle(R.drawable.ic_shuffle), Repeat(R.drawable.ic_repeat),
     Check(R.drawable.ic_check), ExpandMore(R.drawable.ic_expand_more), Clock(R.drawable.ic_clock),
     Code(R.drawable.ic_code), OpenInNew(R.drawable.ic_open_in_new), Fire(R.drawable.ic_fire),
-    Share(R.drawable.ic_share),
-    QrCodeScanner(R.drawable.ic_qr_code_scanner),
+    Share(R.drawable.ic_share), QrCodeScanner(R.drawable.ic_qr_code_scanner),
 }
 
 /** Null description for decorative icons whose parent already has a label. */
 @Composable
-fun HibikioIcon(symbol: HibikioSymbol, description: String? = null, modifier: Modifier = Modifier,
-    tint: Color? = null) {
-    val painter = painterResource(symbol.resource)
-    if (tint == null) Icon(painter, description, modifier) else Icon(painter, description, modifier, tint = tint)
+fun HibikioIcon(symbol: HibikioSymbol, description: String? = null, modifier: Modifier = Modifier) {
+    Icon(painterResource(symbol.resource), description, modifier)
 }

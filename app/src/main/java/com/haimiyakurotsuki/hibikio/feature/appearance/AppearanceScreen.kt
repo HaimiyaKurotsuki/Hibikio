@@ -32,7 +32,6 @@ import com.haimiyakurotsuki.hibikio.app.Appearance
 import com.haimiyakurotsuki.hibikio.core.designsystem.component.SectionHeading
 import com.haimiyakurotsuki.hibikio.core.designsystem.component.HibikioSettingsGroup
 import com.haimiyakurotsuki.hibikio.core.designsystem.component.HibikioSettingsToggle
-import com.haimiyakurotsuki.hibikio.core.designsystem.component.HibikioPageHeader
 import com.haimiyakurotsuki.hibikio.core.designsystem.icon.*
 import com.haimiyakurotsuki.hibikio.core.designsystem.theme.*
 import com.haimiyakurotsuki.hibikio.core.data.settings.LyricsSettings
@@ -51,11 +50,12 @@ fun AppearanceScreen(value: Appearance, onChange: (Appearance) -> Unit, onBack: 
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState())
         .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        HibikioPageHeader(area?.title ?: "Settings", navigation = {
+        Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton({ if (area == null) onBack() else area = null }, Modifier.size(48.dp)) {
                 HibikioIcon(HibikioSymbol.Back, stringResource(R.string.back))
             }
-        })
+            SectionHeading(area?.title ?: "Settings")
+        }
         when (area) {
             null -> SettingsCategoryHome(onOpenArea = { area = it }, onSpotify = onSpotify)
             SettingsArea.PERSONALIZATION -> {

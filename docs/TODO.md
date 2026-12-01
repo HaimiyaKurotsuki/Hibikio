@@ -112,13 +112,13 @@ _No implementation is currently awaiting review. Device and CI checks that have 
 
 ## Done
 
-### Material 3 screen redesign: Home, Search, Library, Now Playing
+### Material 3 screen redesign: Home, Search, Library, Now Playing (reverted)
 
-- **Description:** Rebuild the four primary screens around the existing Hibikio identity with Material 3 Expressive surfaces, adaptive shelves, pinned search and library controls, clearer empty states, and a stable Now Playing hierarchy.
+- **Description:** The four primary screens were rebuilt around Material 3 Expressive surfaces in 0.18.0. Product review preferred the previous interface, so 0.18.1 restores the pre-0.18 screens while retaining playlist sharing.
 - **Owner:** Project maintainer
-- **Target:** Completed in current source; retain as verified implementation
-- **Acceptance criteria:** The screens render correctly in light and dark themes, at narrow and expanded widths, with large text, and keep existing navigation, playback, sharing, and test tags working. Device-only checks stay in the accessibility audit card above.
-- **Evidence:** Roborazzi output under `app/build/outputs/{home-ui,search-ui,library-ui,design-foundation}`, plus passing `HomeUiTest`, `SearchHostTest`, `LibraryUiTest`, `QueueScreenTest`, and `DesignFoundationTest`. Details are recorded in [`PROJECT_HANDOFF.md`](../PROJECT_HANDOFF.md).
+- **Target:** Reverted in 0.18.1
+- **Acceptance criteria:** The restored interface matches the pre-0.18 UI, keeps navigation, playback, sharing, and existing test tags working, and passes host tests and lint. Device-only checks stay in the accessibility audit card above.
+- **Evidence:** 0.18.0 release run, the revert commit, and passing `HomeUiTest`, `SearchHostTest`, `LibraryUiTest`, `QueueScreenTest`, and `DesignFoundationTest`. Details are recorded in [`PROJECT_HANDOFF.md`](../PROJECT_HANDOFF.md).
 
 ### Backup import validation and recovery
 

@@ -26,7 +26,7 @@ internal fun PlayerSeek(state: PlaybackState, onSeek: (Long) -> Unit) {
     val canSeek = engine.seekable && !state.resolving && !engine.buffering
     Column {
         Slider(state = slider,
-            track = { PlayerSeekTrack { slider.value / range.endInclusive } }, onValueChange = { scrub = it },
+            track = { PlayerSeekTrack({ slider.value / range.endInclusive }, engine.playing && scrub == null) }, onValueChange = { scrub = it },
             onValueChangeFinished = { scrub?.let { onSeek(it.toLong()) }; scrub = null },
             thumb = {
                 Box(Modifier.size(width = 4.dp, height = 44.dp)

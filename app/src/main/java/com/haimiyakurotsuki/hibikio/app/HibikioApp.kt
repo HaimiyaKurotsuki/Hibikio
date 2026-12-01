@@ -127,8 +127,6 @@ fun HibikioApp(catalog: CatalogState, playback: PlaybackState, catalogActions: C
     BackHandler(overlay != Overlay.NONE || destination != Destination.HOME, back)
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wide = maxWidth >= 840.dp
-        val contentWidth = if (maxWidth >= 1200.dp) HibikioSpacing.expandedContentMaxWidth
-        else HibikioSpacing.contentMaxWidth
         val keyboardVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
         Row(Modifier.fillMaxSize()) {
             if (wide && overlay == Overlay.NONE && destination != Destination.STATS && destination != Destination.STREAK) {
@@ -151,7 +149,7 @@ fun HibikioApp(catalog: CatalogState, playback: PlaybackState, catalogActions: C
                                 { overlay = Overlay.LYRICS },
                                 { miniQueueRequest = true; overlay = Overlay.PLAYER },
                                 { miniVolume = true },
-                                Modifier.widthIn(max = contentWidth), livePlayback)
+                                Modifier.widthIn(max = HibikioSpacing.contentMaxWidth), livePlayback)
                             if (!wide && overlay == Overlay.NONE) {
                                 HibikioNavigationBar(destination, navigateTo)
                             }
@@ -159,7 +157,7 @@ fun HibikioApp(catalog: CatalogState, playback: PlaybackState, catalogActions: C
                     }
                 }) { insets ->
                 Box(Modifier.fillMaxSize().padding(insets), contentAlignment = Alignment.TopCenter) {
-                    val content = Modifier.widthIn(max = contentWidth).fillMaxSize()
+                    val content = Modifier.widthIn(max = HibikioSpacing.contentMaxWidth).fillMaxSize()
                     Column(content) {
                         com.haimiyakurotsuki.hibikio.feature.updates.UpdateReadyBanner { overlay = Overlay.APPEARANCE }
                         if (!playback.connected) {
