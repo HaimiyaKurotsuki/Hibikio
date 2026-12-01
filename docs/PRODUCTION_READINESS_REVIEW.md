@@ -2,10 +2,10 @@
 
 This page tracks release risks that need device evidence or measured investigation. The [TODO list](TODO.md) is the short contributor checklist; keep the details here only while they help someone complete or verify an item.
 
-## Current source status — 31 October 2026
+## Current source status — 2 December 2026
 
-- Source configuration: **0.15.5**, version code **49**. This does not assert that this version has been built as a production APK, installed, or published.
-- The previous release-build record is for **0.14.9**, code **43**. Check every distributed APK before choosing a production version code.
+- Source configuration: **0.17.2**, version code **53**, plus unreleased playlist-sharing and Material 3 UI work. The Home, Search, Library, and Now Playing screens have been redesigned and checked through rendered Compose output. This does not assert that the working tree has been built as a production APK, installed, or published.
+- The latest release record is **0.17.2**, code **53**. Check every distributed APK and choose a higher production version code before publishing the unreleased work.
 - Device: POCO M6 Pro 5G (`23076PC4BI`), Android 15 / API 35. The last instrumentation install attempt was blocked by `INSTALL_FAILED_USER_RESTRICTED`; it ran zero tests. Approve USB app installation before retrying.
 - Debug lint passes. After removing unreferenced strings and obsolete launcher assets, it reports no unused-resource findings. Other findings concern KTX and dependency suggestions, launcher guidance, or platform/configuration checks.
 - The GitHub Actions workflow is configured for host tests and debug lint. Confirm its status in GitHub before relying on it as a release gate.
@@ -25,6 +25,10 @@ On a device with an installed production build and user library data, check for 
 ### Playback and Android integration
 
 Verify screen-off playback, lock-screen and notification controls, audio focus, download notifications, cancellation, and restart behavior. Host tests do not prove OEM background execution, system UI integration, or real provider playback.
+
+### Playlist sharing
+
+The self-contained `hibikio://playlist/v1/...` link uses matching encode and decode bounds, and hostile or truncated payloads are rejected by unit tests. The debug build, host tests, and debug lint pass. Still verify on devices: QR generation and scanning through Google Code Scanner, copied and system-shared links, and a fresh-install deep-link launch. Record device/API and whether imported playlists preserve name, order, and metadata. A verified `https` App Link needs a Hibikio-controlled domain and matching `assetlinks.json`; neither exists yet.
 
 ### Performance
 

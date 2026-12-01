@@ -53,6 +53,13 @@ _No unprioritised items are currently recorded._
 - **Target:** Next connected-device test session
 - **Acceptance criteria:** Instrumentation installs and completes with a recorded test count and result, or the new blocker and device state are documented. A zero-test run does not count as a pass.
 
+### Verify playlist sharing and QR scan on device
+
+- **Description:** On a debug build, share a small playlist, scan its QR code from another device, copy and open the link, and launch a fresh install from the deep link. Confirm the imported playlist preserves name, song order, and metadata, and that a large playlist reports the expected "too large" or "too large for one QR code" state.
+- **Owner:** Project maintainer
+- **Target:** Next device acceptance pass
+- **Acceptance criteria:** QR scan, copied link, system share, and fresh-install launch each show the import confirmation and create the expected playlist; invalid links are ignored without a crash. Record device, Android version, and outcomes in the readiness review. A verified `https` App Link remains out of scope until a Hibikio-controlled domain and `assetlinks.json` exist.
+
 ### Capture Home and listening-statistics performance baseline
 
 - **Description:** Measure release-like frame time and recomposition for Home and expanded listening statistics on a representative device.
@@ -104,6 +111,14 @@ _No active work is recorded. Move a card here when someone starts it and update 
 _No implementation is currently awaiting review. Device and CI checks that have not started remain in Todo._
 
 ## Done
+
+### Material 3 screen redesign: Home, Search, Library, Now Playing
+
+- **Description:** Rebuild the four primary screens around the existing Hibikio identity with Material 3 Expressive surfaces, adaptive shelves, pinned search and library controls, clearer empty states, and a stable Now Playing hierarchy.
+- **Owner:** Project maintainer
+- **Target:** Completed in current source; retain as verified implementation
+- **Acceptance criteria:** The screens render correctly in light and dark themes, at narrow and expanded widths, with large text, and keep existing navigation, playback, sharing, and test tags working. Device-only checks stay in the accessibility audit card above.
+- **Evidence:** Roborazzi output under `app/build/outputs/{home-ui,search-ui,library-ui,design-foundation}`, plus passing `HomeUiTest`, `SearchHostTest`, `LibraryUiTest`, `QueueScreenTest`, and `DesignFoundationTest`. Details are recorded in [`PROJECT_HANDOFF.md`](../PROJECT_HANDOFF.md).
 
 ### Backup import validation and recovery
 
