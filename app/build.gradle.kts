@@ -28,8 +28,8 @@ android {
         applicationId = "com.haimiyakurotsuki.hibikio"
         minSdk = 26
         targetSdk = 37
-        versionCode = 53
-        versionName = "0.17.2"
+        versionCode = 54
+        versionName = "0.18.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
