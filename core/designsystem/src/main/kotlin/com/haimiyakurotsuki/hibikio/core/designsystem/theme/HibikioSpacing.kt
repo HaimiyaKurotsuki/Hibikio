@@ -12,4 +12,6 @@ object HibikioSpacing {
     val section = 32.dp
     val touchTarget = 48.dp
     val contentMaxWidth = 840.dp
+    /** Gives large windows useful reading and browsing space without turning phone layouts into a stretched canvas. */
+    val expandedContentMaxWidth = 1120.dp
 }

@@ -33,7 +33,7 @@ internal fun MiniPlayerProgress(fallback: PlaybackState, updates: StateFlow<Play
             val slider = remember(live.queue.currentId, live.track?.id, duration) { SliderState(trackRange = range) }
             slider.value = (scrub ?: engine.positionMs.toFloat()).coerceIn(range)
             Slider(state = slider,
-                track = { PlayerSeekTrack({ slider.value / range.endInclusive }, engine.playing && scrub == null) },
+                track = { PlayerSeekTrack { slider.value / range.endInclusive } },
                 onValueChange = { scrub = it },
                 onValueChangeFinished = { scrub?.let { onSeek(it.toLong()) }; scrub = null },
                 thumb = { Box(Modifier.size(width = 3.dp, height = if (compact) 14.dp else 22.dp)
@@ -44,7 +44,7 @@ internal fun MiniPlayerProgress(fallback: PlaybackState, updates: StateFlow<Play
         } else {
             // A zero-duration stream must not pretend it is a seekable, finished song.
             Box(Modifier.weight(1f).height(if (compact) 28.dp else 48.dp), contentAlignment = Alignment.Center) {
-                PlayerSeekTrack({ 0f }, false)
+                PlayerSeekTrack { 0f }
             }
         }
         if (!compact) Text(if (duration > 0) formatTime(duration) else "—:—",

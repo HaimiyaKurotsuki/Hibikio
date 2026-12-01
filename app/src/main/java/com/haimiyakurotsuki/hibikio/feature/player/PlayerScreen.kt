@@ -50,7 +50,8 @@ fun PlayerScreen(state: PlaybackState, actions: PlayerActions, onBack: () -> Uni
     BackHandler(expanded) { scope.launch { sheetState.partialExpand() } }
     BoxWithConstraints(modifier.fillMaxSize()) {
         val sheetHeight = (maxHeight - 24.dp).coerceAtLeast(200.dp)
-        val horizontalPadding = if (maxWidth < 360.dp) 16.dp else 24.dp
+        val contentWidth = maxWidth
+        val horizontalPadding = if (contentWidth < 360.dp) 16.dp else 24.dp
         val heroHeight = (maxHeight - PlayerQueuePeekHeight - 16.dp).coerceAtLeast(400.dp)
         BottomSheetScaffold(scaffoldState = scaffoldState, sheetPeekHeight = PlayerQueuePeekHeight,
             sheetDragHandle = null, sheetShape = MaterialTheme.shapes.extraLarge,
@@ -87,7 +88,7 @@ fun PlayerScreen(state: PlaybackState, actions: PlayerActions, onBack: () -> Uni
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            FilledTonalIconButton(onBack, Modifier.size(48.dp)) {
+                            IconButton(onBack, Modifier.size(48.dp)) {
                                 HibikioIcon(HibikioSymbol.Back, stringResource(R.string.close_player))
                             }
                             Text(stringResource(R.string.now_playing),
@@ -95,16 +96,30 @@ fun PlayerScreen(state: PlaybackState, actions: PlayerActions, onBack: () -> Uni
                                 color = MaterialTheme.colorScheme.onSurface,
                                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                                 modifier = Modifier.weight(1f))
-                            FilledTonalIconButton({ more = true }, Modifier.size(48.dp).testTag("player_more")) {
+                            IconButton({ more = true }, Modifier.size(48.dp).testTag("player_more")) {
                                 HibikioIcon(HibikioSymbol.More, "More playback options")
                             }
                         }
-                        PlayerSwipeArea(state, actions.previous, actions.next, state.track?.artworkUrl,
-                            Modifier.fillMaxWidth().weight(1f))
-                        PlayerTrackDetails(state)
-                        PlayerSeek(state, actions.seek)
-                        PlayerTransport(state, actions)
-                        resumeContent()
+                        if (contentWidth >= 720.dp) {
+                            Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(32.dp),
+                                verticalAlignment = Alignment.CenterVertically) {
+                                PlayerSwipeArea(state, actions.previous, actions.next, state.track?.artworkUrl,
+                                    Modifier.weight(1f).fillMaxHeight())
+                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                                    PlayerTrackDetails(state)
+                                    PlayerSeek(state, actions.seek)
+                                    PlayerTransport(state, actions)
+                                    resumeContent()
+                                }
+                            }
+                        } else {
+                            PlayerSwipeArea(state, actions.previous, actions.next, state.track?.artworkUrl,
+                                Modifier.fillMaxWidth().weight(1f))
+                            PlayerTrackDetails(state)
+                            PlayerSeek(state, actions.seek)
+                            PlayerTransport(state, actions)
+                            resumeContent()
+                        }
                     }
                 }
                 Column(Modifier.fillMaxWidth().padding(horizontal = horizontalPadding),

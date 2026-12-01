@@ -16,6 +16,7 @@ import com.haimiyakurotsuki.hibikio.core.playback.PlaybackControl
 import com.haimiyakurotsuki.hibikio.feature.library.LibrarySongRow
 import com.haimiyakurotsuki.hibikio.feature.library.LocalLibraryUi
 import com.haimiyakurotsuki.hibikio.core.model.library.*
+import com.haimiyakurotsuki.hibikio.core.designsystem.component.HibikioNotice
 import com.haimiyakurotsuki.hibikio.core.designsystem.icon.*
 
 @Composable
@@ -62,14 +63,15 @@ fun CollectionScreen(state: CollectionState, model: CollectionViewModel, operati
                     }
                 }
                 if (state.error != null) {
-                    Text(when (state.error) {
+                    val message = when (state.error) {
                         SourceFailure.UNSUPPORTED -> "This YouTube Music collection link is not supported by the current adapter."
                         SourceFailure.EXPIRED_PAGE -> "This page has expired. Refresh the collection."
                         SourceFailure.AUTHENTICATION_REQUIRED -> "YouTube requires authentication for this content."
                         SourceFailure.UNAVAILABLE -> "This collection is unavailable or private."
                         else -> "Couldn't load this collection. Check your connection and retry."
-                    }, color = MaterialTheme.colorScheme.error)
-                    TextButton(model::retry) { Text(if (state.error == SourceFailure.EXPIRED_PAGE) "Refresh" else "Retry") }
+                    }
+                    HibikioNotice("Collection needs attention", message,
+                        if (state.error == SourceFailure.EXPIRED_PAGE) "Refresh" else "Retry", model::retry, isError = true)
                 }
                 if (state.loading) com.haimiyakurotsuki.hibikio.core.designsystem.component.HibikioLoading(label = "Loading collection…")
                 else if (state.page != null && state.entries.isEmpty() && notice == null) Text("No playable songs were returned.")
