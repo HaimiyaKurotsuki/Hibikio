@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = "com.haimiyakurotsuki.hibikio"
-SIGNER_SHA256 = "409eb23744908d19dd8724e6365d374e73feeaaf059a91ec02d0027f060049dd"
+SIGNER_SHA256 = "55b85b33baaf7cc76fe2f0e48dc742b2255e658d01835b841fd7afc6a630fcaf"
 APK_LIMIT = 150 * 1024 * 1024
 BADGING = re.compile(r"package: name='([^']+)' versionCode='(\d+)' versionName='([^']+)'")
 SIMPLE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\Z")
